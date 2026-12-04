@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Adeefah Ayaz (FA-24-BSCS-158)">
+  <title>LGU Music Society | Membership Request</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header: thin top strip, centred seal and title, navigation bar underneath -->
+  <header>
+    <div class="topbar">
+      <p>Student Societies &middot; Session 2026-2027</p>
+      <a class="join" href="registration.html">Join Now</a>
+    </div>
+    <div class="brand">
+      <img src="assets/lgu-logo.png" width="52" height="52" alt="Official seal of Lahore Garrison University, with the motto Knowledge is Light">
+      <div>
+        <p>Lahore Garrison University</p>
+        <h1>LGU Music Society</h1>
+      </div>
+    </div>
+    <nav aria-label="Main pages">
+      <a href="index.html">Home</a>
+      <a href="planner.html">Activity Planner</a>
+      <a href="registration.html" class="current" aria-current="page">Membership Request</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <div class="form-intro">
+      <h2>Membership Request</h2>
+      <p class="notice">Send a request to join the LGU Music Society for the 2026-2027 session. All fields are required except Comments. Plan music activities first in the <a href="planner.html">Activity Planner</a>. This demonstration form does not send data to a server.</p>
+    </div>
+
+    <!-- novalidate: registration.js checks every field and shows errors beside the controls -->
+    <form id="membership-form" action="registration.html" method="get" novalidate>
+
+      <!-- Personal details -->
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" name="full-name" autocomplete="name" placeholder="For example: Ayesha Khan" required aria-describedby="full-name-error">
+        <p class="error" id="full-name-error"></p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+
+        <div class="field-row">
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="16" max="65" placeholder="16 to 65" required aria-describedby="age-hint age-error">
+            <p class="hint" id="age-hint">Members must be 16 to 65 years old.</p>
+            <p class="error" id="age-error"></p>
+          </div>
+          <div>
+            <label for="preferred-date">Preferred Start Date</label>
+            <input type="date" id="preferred-date" name="preferred-date" required aria-describedby="date-hint preferred-date-error">
+            <p class="hint" id="date-hint">Choose today or a later date.</p>
+            <p class="error" id="preferred-date-error"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Topic-specific drop-down and radio options -->
+      <fieldset>
+        <legend>Membership Options</legend>
+
+        <label for="membership-plan">Membership Plan</label>
+        <select id="membership-plan" name="membership-plan" required aria-describedby="membership-plan-error">
+          <option value="">Select a membership plan</option>
+          <option value="basic">Basic member (PKR 500)</option>
+          <option value="standard">Standard member (PKR 1,500)</option>
+          <option value="premium">Premium performer (PKR 3,000)</option>
+        </select>
+        <p class="error" id="membership-plan-error"></p>
+
+        <fieldset id="slot-group">
+          <legend>Preferred Rehearsal Time</legend>
+          <label class="choice">
+            <input type="radio" id="slot-morning" name="slot" value="Morning">
+            Morning (9:00 am to 12:00 pm)
+          </label>
+          <label class="choice">
+            <input type="radio" id="slot-afternoon" name="slot" value="Afternoon">
+            Afternoon (2:00 pm to 5:00 pm)
+          </label>
+          <label class="choice">
+            <input type="radio" id="slot-either" name="slot" value="Either">
+            Either time
+          </label>
+          <p class="error" id="slot-error"></p>
+        </fieldset>
+      </fieldset>
+
+      <!-- Independent checkboxes: any number can be ticked, at least one is required -->
+      <fieldset id="interest-group">
+        <legend>Music Interests (choose at least one)</legend>
+        <label class="choice">
+          <input type="checkbox" id="interest-workshops" name="interest-workshops" value="workshops">
+          Vocal and instrument workshops
+        </label>
+        <label class="choice">
+          <input type="checkbox" id="interest-competitions" name="interest-jams" value="jams">
+          Jam sessions and ensemble rehearsals
+        </label>
+        <label class="choice">
+          <input type="checkbox" id="interest-seminars" name="interest-recording" value="recording">
+          Recording and music production
+        </label>
+        <label class="choice">
+          <input type="checkbox" id="interest-newsletter" name="interest-performances" value="performances">
+          Songwriting and live performances
+        </label>
+        <p class="error" id="interest-error"></p>
+      </fieldset>
+
+      <!-- Free-text comments with a live character count -->
+      <fieldset>
+        <legend>Additional Information</legend>
+        <label for="comments">Comments (optional)</label>
+        <textarea id="comments" name="comments" rows="5" maxlength="200" aria-describedby="comments-count comments-error"></textarea>
+        <p class="counter" id="comments-count" aria-live="polite">0 / 200 characters</p>
+        <p class="error" id="comments-error"></p>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+
+    <!-- Confirmation summary: shown by registration.js only when the form is valid -->
+    <section id="confirmation" class="summary" tabindex="-1" aria-labelledby="confirmation-heading" hidden>
+      <h2 id="confirmation-heading">Request received</h2>
+      <p>Thank you. The executive body will contact you by email to confirm your membership. Please check your details below.</p>
+      <dl id="summary-list"></dl>
+    </section>
+  </main>
+
+  <!-- Footer with the seal, page links and contact details -->
+  <footer>
+    <div class="foot">
+      <div class="foot-col">
+        <div class="brand-mini">
+          <img src="assets/lgu-logo.png" width="44" height="44" alt="Small seal of Lahore Garrison University">
+          <p>LGU Music Society</p>
+        </div>
+        <p>Student-run music community at Lahore Garrison University.</p>
+      </div>
+      <div>
+        <p class="foot-label">Pages</p>
+        <a href="index.html">Home</a>
+        <a href="planner.html">Activity Planner</a>
+        <a href="registration.html">Membership Request</a>
+      </div>
+      <address>
+        <p class="foot-label">Contact</p>
+        Lahore Garrison University, DHA Phase VI, Lahore<br>
+        <a href="mailto:musicsociety@lgu.edu.pk">musicsociety@lgu.edu.pk</a>
+      </address>
+    </div>
+    <p class="copy">Copyright 2026 LGU Music Society. Prepared by Adeefah Ayaz, FA-24-BSCS-158, Section I, Computer Science.</p>
+  </footer>
+
+  <!-- Loaded at the end of the body so the form elements already exist -->
+  <script src="registration.js"></script>
+</body>
+</html>

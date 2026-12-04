@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Adeefah Ayaz (FA-24-BSCS-158)">
+  <title>LGU Music Society | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header: thin top strip, centred seal and title, navigation bar underneath -->
+  <header>
+    <div class="topbar">
+      <p>Student Societies &middot; Session 2026-2027</p>
+      <a class="join" href="registration.html">Join Now</a>
+    </div>
+    <div class="brand">
+      <img src="assets/lgu-logo.png" width="52" height="52" alt="Official seal of Lahore Garrison University, with the motto Knowledge is Light">
+      <div>
+        <p>Lahore Garrison University</p>
+        <h1>LGU Music Society</h1>
+      </div>
+    </div>
+    <nav aria-label="Main pages">
+      <a href="index.html" class="current" aria-current="page">Home</a>
+      <a href="planner.html">Activity Planner</a>
+      <a href="registration.html">Membership Request</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Introduction: text on the left, studio illustration on the right -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <p class="eyebrow">Record &middot; Create &middot; Collaborate &mdash; December 2026</p>
+        <h2 id="hero-heading">Make music with the <span>LGU Music Society</span></h2>
+        <p>The LGU Music Society is a student-run community for singers, instrumentalists, songwriters and music producers at Lahore Garrison University. Members rehearse, learn studio skills and perform at university events.</p>
+        <p>Use the Activity Planner to choose sessions, check participation fees and compare the total with your budget before sending a membership request.</p>
+        <div class="hero-actions">
+          <a class="btn" href="planner.html">Open the Activity Planner</a>
+          <!-- Inline JavaScript event handler (only this button uses the inline method) -->
+          <button type="button" class="btn-outline" onclick="alert('Welcome to the LGU Music Society! Open the Activity Planner to build your December 2026 plan.');">Show welcome message</button>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/music-studio.png" width="400" height="300" alt="Illustration of a studio microphone and sound wave for the Music Society">
+        <figcaption>Rehearsals, jam sessions and studio workshops every week.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Short explanation of the application -->
+    <section class="panel" aria-labelledby="how-heading">
+      <h2 id="how-heading">How the application works</h2>
+      <ol class="steps">
+        <li><strong>Explore:</strong> search music workshops, jam sessions and performances by name or category.</li>
+        <li><strong>Plan:</strong> add activities and choose the number of participants. The planner prevents duplicate rows, seat-limit overbooking and time-slot clashes.</li>
+        <li><strong>Check the cost:</strong> the quotation shows the subtotal, any group discount, the service charge and the final total. Compare it with your budget.</li>
+        <li><strong>Request:</strong> send a membership request on the Membership Request page.</li>
+      </ol>
+    </section>
+
+    <div class="info-grid">
+    <!-- Summary calculated from data.js by the embedded script below -->
+    <section class="panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Activity summary</h2>
+      <p>These figures are calculated from the shared activity data each time the page loads.</p>
+      <div class="stats">
+        <p class="stat">
+          <span class="stat-value" id="summary-count">&ndash;</span>
+          <span class="stat-label">Music activities with spaces</span>
+        </p>
+        <p class="stat">
+          <span class="stat-value" id="summary-lowest">&ndash;</span>
+          <span class="stat-label">Lowest price per seat</span>
+        </p>
+        <p class="stat">
+          <span class="stat-value" id="summary-highest">&ndash;</span>
+          <span class="stat-label">Highest price per seat</span>
+        </p>
+      </div>
+      <p class="hint" id="summary-note"></p>
+    </section>
+
+    <!-- Visible explanation that the planner needs JavaScript -->
+    <section class="notice" aria-labelledby="js-heading">
+      <h2 id="js-heading">JavaScript is required</h2>
+      <p>The Activity Planner and Membership Request form run in your browser with JavaScript. Nothing is sent to a server.</p>
+      <p>If JavaScript is turned off or unavailable, please email <a href="mailto:musicsociety@lgu.edu.pk">musicsociety@lgu.edu.pk</a> or visit the LGU Music Society desk for help.</p>
+    </section>
+    </div>
+  </main>
+
+  <!-- Footer with the seal, page links and contact details -->
+  <footer>
+    <div class="foot">
+      <div class="foot-col">
+        <div class="brand-mini">
+          <img src="assets/lgu-logo.png" width="44" height="44" alt="Small seal of Lahore Garrison University">
+          <p>LGU Music Society</p>
+        </div>
+        <p>Student-run music community at Lahore Garrison University.</p>
+      </div>
+      <div>
+        <p class="foot-label">Pages</p>
+        <a href="index.html">Home</a>
+        <a href="planner.html">Activity Planner</a>
+        <a href="registration.html">Membership Request</a>
+      </div>
+      <address>
+        <p class="foot-label">Contact</p>
+        Lahore Garrison University, DHA Phase VI, Lahore<br>
+        <a href="mailto:musicsociety@lgu.edu.pk">musicsociety@lgu.edu.pk</a>
+      </address>
+    </div>
+    <p class="copy">Copyright 2026 LGU Music Society. Prepared by Adeefah Ayaz, FA-24-BSCS-158, Section I, Computer Science.</p>
+  </footer>
+
+  <!-- data.js loads first so that societyActivities exists before the summary script uses it -->
+  <script src="data.js"></script>
+
+  <!-- Embedded JavaScript: calculates the Home page summary from data.js -->
+  <script>
+    // Returns the number of activities with seats left and their lowest and highest prices.
+    // The variables inside the function are local, so they do not become global variables.
+    function calculateSummary(records) {
+      let availableCount = 0;
+      let lowest = Infinity;
+      let highest = 0;
+
+      for (let i = 0; i < records.length; i++) {
+        const record = records[i];
+        if (record.capacity > 0) {
+          availableCount++;
+          lowest = Math.min(lowest, record.price);
+          highest = Math.max(highest, record.price);
+        }
+      }
+
+      if (availableCount === 0) {
+        lowest = 0;
+      }
+
+      return { availableCount: availableCount, lowest: lowest, highest: highest, total: records.length };
+    }
+
+    function showSummary() {
+      const summary = calculateSummary(societyActivities);
+      document.getElementById("summary-count").textContent = summary.availableCount;
+      document.getElementById("summary-lowest").textContent = "PKR " + summary.lowest.toFixed(2);
+      document.getElementById("summary-highest").textContent = "PKR " + summary.highest.toFixed(2);
+      document.querySelector("#summary-note").textContent =
+        summary.availableCount + " of " + summary.total + " activities still have seats. " +
+        "Prices are per seat and are taken from data.js.";
+      console.log("Home summary calculated:", summary);
+    }
+
+    showSummary();
+  </script>
+</body>
+</html>
